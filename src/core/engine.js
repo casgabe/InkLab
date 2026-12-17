@@ -1,5 +1,6 @@
 import { CANVAS_WIDTH, CANVAS_HEIGHT } from "./constants.js";
 import { RenderSystem } from "../systems/render.js";
+import { Editor } from "../systems/editor.js";
 
 export class Engine {
 
@@ -12,8 +13,8 @@ export class Engine {
         this.canvas.height = CANVAS_HEIGHT;
 
         // RENDER
-        this.renderSystem = new RenderSystem(this.viewport, this.canvas);
-
+        this.editorSystem = new Editor(this.viewport);
+        this.renderSystem = new RenderSystem(this.viewport, this.canvas, this.editorSystem);
         // INIT 
         this.Init();
     }
@@ -24,6 +25,7 @@ export class Engine {
         this.resizeCanvas();
 
         // INIT LOOP
+        this.editorSystem.Init();
         requestAnimationFrame((t) => this.Process(t));
     }
 
