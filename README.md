@@ -9,4 +9,7 @@ An experimental 2D drawing engine built from scratch with vanilla JavaScript and
 
 # Upcoming
 - **Canvas Layers** - Manage your layers and paint on them. 
-- **Brush Textures** - New library of textures for the default brush. 
+- **Brush Textures** - New library of textures for the default brush.
+-  
+# Try Now 
+- https://casgabe.github.io/InkLab/
